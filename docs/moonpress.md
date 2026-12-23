@@ -157,6 +157,18 @@ Rules:
    used is recorded for the record and for the lightbox.
 4. Cheap, deterministic stages (write validators, composites, package, publish) run whenever stale.
 
+### Checking a package before publishing
+
+[Packaging](../moonpress/passes/package.js) requires a cover and skips missing page images.
+Compare the page count in `out/book.json` with the authored book before relying on a catalog entry.
+[Publish](../moonpress/passes/publish.js) walks the whole shelf and writes the catalog even with
+`--dry-run`. Use `status` to inspect a checkout without modifying it.
+
+The sync hash covers `packageInputs`. A renderer-only change can alter the output bytes while
+leaving that hash unchanged. If existing readers need the new rendering, include the relevant
+change in the inputs and test that the catalog hash changes. Forcing a rebuild alone only
+refreshes the files on disk.
+
 ## Generator
 
     moonpress plan    <series> [--brief file] [--candidates 3]
